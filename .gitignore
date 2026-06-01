@@ -1,0 +1,47 @@
+# Zone metadata files (Windows)
+Zone.Identifier
+
+# Node.js / npm (React frontend)
+node_modules/
+npm-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+package-lock.json
+yarn.lock
+pnpm-lock.yaml
+dist/
+
+# .NET / C#
+bin/
+obj/
+.vs/
+.vscode/
+*.user
+*.suo
+*.sln.docstates
+*.userprefs
+appsettings.Development.json
+appsettings.Local.json
+
+# IDEs
+.idea/
+*.swp
+*.swo
+*~
+*.sublime-project
+*.sublime-workspace
+
+# Environment variables
+.env
+.env.local
+.env.*.local
+
+# OS files
+Thumbs.db
+.DS_Store
+*.tmp
+
+# Build outputs
+build/
+out/
+*.log
