@@ -1,0 +1,23 @@
+.claude/settings.json
+  s_e5e0aeae9e0031::t_bcbbb904b1c58a 1,18-31
+  s_e5e0aeae9e0031::t_533bb3b135d1fa 2-17
+.claude/hooks/block-dangerous-git.sh
+  s_e5e0aeae9e0031::t_8b6adb662f22d9 1-8,12-31
+  s_e5e0aeae9e0031::t_092c210feaf200 9-11
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.5.2",
+  "base_commit_sha": "5fe4e96e7c2845b381cea1847ee96bdfaf466615",
+  "prompts": {},
+  "sessions": {
+    "s_e5e0aeae9e0031": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "796c86d7-253d-416a-bb28-2c03f65f4890",
+        "model": "claude-opus-4-8"
+      },
+      "human_author": "Chris Ras <chris.ras@euri.com>"
+    }
+  }
+}
