@@ -1,29 +1,38 @@
-# Zone metadata files (Windows)
-Zone.Identifier
+# Single root .gitignore for the whole monorepo (packages/web + packages/api).
+# Patterns are path-relative, so node_modules/, dist/, etc. match at any depth.
 
-# Node.js / npm (React frontend)
+# Zone metadata files (Windows)
+*.Zone.Identifier
+
+# JS / bun (React frontend)
 node_modules/
 npm-debug.log*
 yarn-error.log*
 pnpm-debug.log*
+# Competing lockfiles — bun.lock is the committed source of truth, keep it tracked.
 package-lock.json
 yarn.lock
 pnpm-lock.yaml
 dist/
+*.tsbuildinfo
+
+# fallow cache
+.fallow/
 
 # .NET / C#
 bin/
 obj/
 .vs/
-.vscode/
 *.user
 *.suo
 *.sln.docstates
 *.userprefs
-appsettings.Development.json
+# Local-only / secret-bearing settings (appsettings.Development.json is committed).
 appsettings.Local.json
+appsettings.*.Local.json
 
 # IDEs
+.vscode/
 .idea/
 *.swp
 *.swo
