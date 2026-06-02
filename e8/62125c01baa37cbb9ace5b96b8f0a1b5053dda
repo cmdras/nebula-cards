@@ -1,0 +1,35 @@
+docs/agents/issue-tracker.md
+  s_51e0e6de95b379::t_b86da58eac85ba 1-22
+docs/agents/domain.md
+  s_51e0e6de95b379::t_6d274883da0af5 1-51
+CLAUDE.md
+  s_51e0e6de95b379::t_1e31eba6be6830 1-15
+docs/WORKFLOW.md
+  s_c652845d06569e::t_4ccf3b0dcf1f01 1-151
+docs/agents/triage-labels.md
+  s_51e0e6de95b379::t_0a127fdf608160 1-15
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.5.2",
+  "base_commit_sha": "e862125c01baa37cbb9ace5b96b8f0a1b5053dda",
+  "prompts": {},
+  "sessions": {
+    "s_51e0e6de95b379": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "ed78c1da-d8bf-48e5-bdf5-255c6381b6ae",
+        "model": "claude-opus-4-8"
+      },
+      "human_author": "Chris Ras <chris.ras@euri.com>"
+    },
+    "s_c652845d06569e": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "fd90273b-8f96-40e9-a0a0-6648cf40a9a6",
+        "model": "claude-opus-4-8"
+      },
+      "human_author": "Chris Ras <chris.ras@euri.com>"
+    }
+  }
+}
