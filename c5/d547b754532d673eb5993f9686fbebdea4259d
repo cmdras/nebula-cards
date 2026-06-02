@@ -1,0 +1,19 @@
+.gitignore
+  s_f3cbc6f96a9ef2::t_1c72d7d187a5ca 1-3,5,7,12,17-20,30,32,35
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.5.2",
+  "base_commit_sha": "c5d547b754532d673eb5993f9686fbebdea4259d",
+  "prompts": {},
+  "sessions": {
+    "s_f3cbc6f96a9ef2": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "e62ab659-a1ef-4ac1-8819-181064000c0c",
+        "model": "claude-opus-4-8"
+      },
+      "human_author": "Chris Ras <chris.ras@euri.com>"
+    }
+  }
+}
