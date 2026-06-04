@@ -54,12 +54,25 @@ BREAKING CHANGE: `extends` key behavior changed
 ### 1. Auto-stage Untracked Files
 
 ```bash
-# Find untracked files and stage them
-untracked=$(git ls-files --others --exclude-standard)
-if [ ! -z "$untracked" ]; then
-  git add $untracked
-fi
+# Stage untracked REGULAR files only (-f skips device nodes, sockets, fifos).
+git ls-files --others --exclude-standard -z | while IFS= read -r -d '' f; do
+  if [ -f "$f" ] && [ ! -L "$f" ]; then
+    git add -- "$f"
+  else
+    echo "SKIP (not a regular file): $f" >&2
+  fi
+done
 ```
+
+**Do NOT stage:**
+
+- Sandbox phantom files — read-denied paths appear as `/dev/null` char-device
+  masks (`.bashrc`, `.gitconfig`, `.mcp.json`, home dotfiles). Not real files.
+- Secrets — `.env`, `*.Local.json`, credentials, private keys.
+- Files unrelated to this logical change.
+
+The `-f` test above skips phantoms automatically. Review `git status` for the
+rest; stage specific paths (step 3) when unsure.
 
 ### 2. Analyze Diff
 
