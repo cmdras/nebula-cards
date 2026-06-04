@@ -11,6 +11,8 @@
     "check": "bun run --filter '*' check",
     "test:web": "bun run --filter 'web' test --run",
     "test:api": "dotnet test nebula-cards.slnx",
+    "test:api:unit": "dotnet test packages/api.tests/api.tests.csproj",
+    "test:api:int": "dotnet test packages/api.integration.tests/api.integration.tests.csproj",
     "cleanup": "bun run --filter '*' cleanup"
   },
   "devDependencies": {
