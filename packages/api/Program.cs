@@ -27,3 +27,7 @@ app.MapGet("/", () => new
 app.MapGet("/api/auth/me", () => Results.Unauthorized());
 
 app.Run();
+
+// Exposes the implicit Program class so WebApplicationFactory<Program> can boot the
+// app from the integration test project (top-level statements make it internal otherwise).
+public partial class Program { }
