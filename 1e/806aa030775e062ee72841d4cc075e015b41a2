@@ -1,0 +1,19 @@
+.claude/skills/git-commit/SKILL.md
+  s_e5e0aeae9e0031::t_92c2692c5dfcb2 57-64,67-75
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.5.3",
+  "base_commit_sha": "1e806aa030775e062ee72841d4cc075e015b41a2",
+  "prompts": {},
+  "sessions": {
+    "s_e5e0aeae9e0031": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "796c86d7-253d-416a-bb28-2c03f65f4890",
+        "model": "claude-opus-4-8"
+      },
+      "human_author": "Chris Ras <chris.ras@euri.com>"
+    }
+  }
+}
