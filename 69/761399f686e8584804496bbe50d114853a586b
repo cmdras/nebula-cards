@@ -1,0 +1,36 @@
+packages/api.integration.tests/ExampleIntegrationTests.cs
+  s_3d43146e0777ea::t_b1f32439a70db5 1-18
+.claude/skills/app-do-check/SKILL.md
+  h_f5e73ed3339dc5 5-27
+nebula-cards.slnx
+  s_3d43146e0777ea::t_2e31dbea36c816 4-5
+packages/api.integration.tests/api.integration.tests.csproj
+  s_3d43146e0777ea::t_1f7862c4b38204 1-24
+packages/api.tests/api.tests.csproj
+  s_3d43146e0777ea::t_ad105d1c08bee4 1-23
+package.json
+  s_3d43146e0777ea::t_2c654a2a8ea03b 14-15
+packages/api.tests/ExampleTests.cs
+  s_3d43146e0777ea::t_a5ead9376719d7 1-19
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.5.3",
+  "base_commit_sha": "69761399f686e8584804496bbe50d114853a586b",
+  "prompts": {},
+  "humans": {
+    "h_f5e73ed3339dc5": {
+      "author": "Chris Ras <chris.ras@euri.com>"
+    }
+  },
+  "sessions": {
+    "s_3d43146e0777ea": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "b42ba503-2a7d-4a06-adec-db2ae233d2c0",
+        "model": "claude-haiku-4-5-20251001"
+      },
+      "human_author": "Chris Ras <chris.ras@euri.com>"
+    }
+  }
+}
