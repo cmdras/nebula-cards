@@ -10,9 +10,9 @@
     "build:web": "bun run --filter 'web' build",
     "check": "bun run --filter '*' check",
     "test:web": "bun run --filter 'web' test --run",
-    "test:api": "dotnet test nebula-cards.slnx",
-    "test:api:unit": "dotnet test packages/api.tests/api.tests.csproj",
-    "test:api:int": "dotnet test packages/api.integration.tests/api.integration.tests.csproj",
+    "test:api": "dotnet test nebula-cards.slnx -m:1",
+    "test:api:unit": "dotnet test packages/api.tests/api.tests.csproj -m:1",
+    "test:api:int": "dotnet test packages/api.integration.tests/api.integration.tests.csproj -m:1",
     "cleanup": "bun run --filter '*' cleanup"
   },
   "devDependencies": {
