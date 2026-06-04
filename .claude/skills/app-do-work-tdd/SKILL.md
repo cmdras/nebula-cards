@@ -22,7 +22,7 @@ If the task is ambiguous, ask the user to clarify scope before proceeding.
 
 Work through the plan step by step.
 
-**Backend code** (`packages/api/**`): invoke `Skill('tdd')` and follow its red/green/refactor loop, one vertical slice at a time.
+**Backend code** (`packages/api/**`): invoke `Skill('tdd')` and follow its red/green/refactor loop, one vertical slice at a time. Use `Skill('write-tests')` for the house conventions on how each C#/xUnit test is named and structured.
 
 **Frontend code** (`packages/web/**`): implement directly without TDD.
 
