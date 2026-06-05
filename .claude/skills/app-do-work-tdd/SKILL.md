@@ -6,7 +6,32 @@ argument-hint: '[issue-file] — path to an issue markdown file.'
 
 # Do Work (TDD)
 
-Execute a complete unit of work: plan it, build it, validate it, commit it.
+Execute a complete unit of work: confirm a clean slate, plan it, build it, validate it back to a clean slate, commit it.
+
+## Clean-slate gate
+
+A reusable check that the repo is green. Both the pre-flight and post-flight steps below
+dispatch the **same** sub-agent against this definition — it only defines _what to run_ and
+_what counts as clean_. Each call site owns what to do with a red result.
+
+Dispatch a single general-purpose sub-agent (keep the noise out of the main context) to run,
+from the repo root:
+
+```bash
+just check      # lint / format / typecheck across all packages
+just test web   # frontend unit tests
+just test api   # backend unit + integration tests (whole solution)
+```
+
+This is the milestone-internal gate: **no e2e**. (Bare `just test` would also run `e2e` — do
+not use it here. The full suite incl. Playwright is the milestone-boundary `do-check` skill's job.)
+`just test api` runs the whole .NET solution, so it covers both unit and integration tests.
+
+"Clean" means every command exits 0 with no warnings. The sub-agent reports back with one of:
+
+- `clean` — all three green, nothing to do.
+- `auto-fixed-and-committed` — only at pre-flight (see step 2); trivial breakage was fixed and committed.
+- `blocked: <findings>` — a red result the sub-agent did not fix, with file/location and why.
 
 ## Workflow
 
@@ -18,7 +43,18 @@ Then explore the codebase to understand the relevant files, patterns, and conven
 
 If the task is ambiguous, ask the user to clarify scope before proceeding.
 
-### 2. Implement
+### 2. Establish a clean slate (pre-flight)
+
+Before writing any code, dispatch the **clean-slate gate** sub-agent. A red result here is
+_pre-existing_ cruft — it is not yours, and it must not be allowed to contaminate this issue's
+diff. The sub-agent triages each failure:
+
+- **Trivial** (auto-fixable formatting, an unused import, a stale snapshot — mechanical, no design judgment): fix it, re-run the gate to confirm green, and commit it on its own as a standalone `chore:` commit (e.g. `chore: restore clean slate`) **before** any feature work. This keeps the cleanup's provenance separate from the issue's diff. Report `auto-fixed-and-committed`.
+- **Significant** (a real logic bug, a failing test, type errors that need a design decision): do **not** fix it, and do **not** start implementing. Report `blocked: <findings>` up. The main session then surfaces the findings to the user and **waits** — the clean-slate guarantee is the point, so a non-trivial dirty slate is a hard stop, not a "noted, proceeding."
+
+Only continue to step 3 once the gate reports `clean` or `auto-fixed-and-committed`.
+
+### 3. Implement
 
 Work through the plan step by step.
 
@@ -26,36 +62,25 @@ Work through the plan step by step.
 
 **Frontend code** (`packages/web/**`): implement directly without TDD.
 
-### 3. Validate
-
-Run the feedback loops and fix any issues. Repeat until all pass cleanly.
-
-```bash
-bun run check     # static analysis of Typescript code with linting, typechecking, and formatting
-bun run test:web  # runs frontend unit tests
-bun run test:api  # runs backend unit tests
-```
-
 ### 4. Code review
 
 Run `Skill('code-review')` to simplify the code.
 
-Run the validation loops again and fix any issues. Repeat until all pass cleanly.
+### 5. Verify the slate is still clean (post-flight)
 
-```bash
-bun run check        # static analysis of Typescript code with linting, typechecking, and formatting
-bun run test:web     # runs frontend unit tests
-bun run test:api     # runs backend unit tests
-bun run test:api:int # runs integration tests
-```
+Dispatch the **clean-slate gate** sub-agent again. The semantics here are the _opposite_ of
+pre-flight: a red result is caused by **this work**, so there is no triage-and-report branch.
 
-### 5. Commit
+- It must go **green as part of the feature work** — fixes ride in the feature diff, not a separate `chore:` commit.
+- "Can't get it green" means **the work is not done**, not "report and continue." Loop back to step 3 (or step 4) and fix it. Repeat the gate until it reports `clean`.
 
-Once static analysis and tests pass, run `Skill('git-commit')` to commit the work.
+### 6. Commit
+
+Once the post-flight gate reports `clean`, run `Skill('git-commit')` to commit the work.
 
 Branch setup, pushing, and PR creation are the caller's responsibility — this skill assumes the working branch is already checked out and only produces commits on it.
 
-### 6. Reporting
+### 7. Reporting
 
 **QA checklist** — concrete, user-facing items the user should manually verify. One bullet per behavior, phrased as an action the user takes:
 
