@@ -13,6 +13,10 @@ const isRemoteTarget = Boolean(process.env.E2E_BASE_URL);
 export default defineConfig({
   testDir: 'e2e',
 
+  // Keep generated run artifacts (traces, screenshots, .last-run.json) alongside the specs
+  // rather than at the repo root. Playwright excludes outputDir from test collection.
+  outputDir: 'e2e/test-results',
+
   // One spec at a time can mutate shared user state; keep files parallel, tests serial-safe.
   fullyParallel: true,
 
@@ -21,7 +25,9 @@ export default defineConfig({
   retries: process.env.CI ? 2 : 0,
   workers: process.env.CI ? 1 : undefined,
 
-  reporter: process.env.CI ? [['github'], ['html', { open: 'never' }]] : 'html',
+  reporter: process.env.CI
+    ? [['github'], ['html', { outputFolder: 'e2e/playwright-report', open: 'never' }]]
+    : [['html', { outputFolder: 'e2e/playwright-report' }]],
 
   use: {
     baseURL,
