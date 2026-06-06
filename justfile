@@ -11,21 +11,21 @@ default:
 
 # --- Dev -------------------------------------------------------------------
 
-# Run the web dev server and the API watcher together (Ctrl-C stops both),
+# Run the web dev server and the API together (Ctrl-C stops both),
 # each line prefixed with a colored [web]/[api] tag.
 dev:
     export FORCE_COLOR=1; trap 'kill 0' EXIT; \
     bun run --filter web dev 2>&1 | sed -u $'s/^/\e[36m[web]\e[0m /' & \
-    dotnet watch run --project packages/api 2>&1 | sed -u $'s/^/\e[32m[api]\e[0m /' & \
+    dotnet run --project packages/api 2>&1 | sed -u $'s/^/\e[32m[api]\e[0m /' & \
     wait
 
 # Web dev server only (Vite on :3000).
 dev-web:
     bun run --filter web dev
 
-# API only (dotnet watch).
+# API only.
 dev-api:
-    dotnet watch run --project packages/api
+    dotnet run --project packages/api
 
 # --- Build -----------------------------------------------------------------
 
