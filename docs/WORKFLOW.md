@@ -80,15 +80,23 @@ point of slicing). The milestone branch is what later merges to `main`.
 ## 4. Branch & deploy model
 
 ```
-issue branch ──PR (reviewed)──▶ milestone branch ──(gate green)──▶ main ──▶ prod deploy
-                                       │
-                                       └─▶ Render preview deploy ◀── E2E specs run here
+issue branch ──PR (reviewed)──▶ milestone branch ──(local gate green)──▶ main ──▶ prod deploy
+                                       │                                            │
+                                       │  E2E gate runs LOCALLY against a           └─▶ post-deploy
+                                       │  prod-shaped build (just preview)              smoke
+                                       │  BEFORE the feature→main PR
 ```
 
 - **Issue branches** merge into the **milestone branch** via small, individually-reviewed PRs.
-- The milestone branch gets a **Render preview deploy**; the milestone's E2E specs run against it.
+- The milestone's **E2E suite is the gate, and it runs locally** against a production-shaped
+  build — the .NET BFF serving the built SPA on one origin (`just preview`) — *before* the
+  milestone branch is merged. There is **no Render preview environment**; Render only ever
+  runs `main`. (See [ADR-0002](./adr/0002-e2e-gates-locally-no-preview-env.md).)
 - When the gate is green, the **milestone branch merges to `main`**, which **triggers the
   production deploy**. `main` is therefore always exactly what's live (principle 3).
+- Immediately after the deploy, a **post-deploy smoke** (`/` loads + `/health` responds) runs
+  once against the **live production URL** — the backstop for "works locally, breaks on
+  Render." Render's one-click rollback covers a bad deploy.
 - This decouples *merge cadence* (per issue, small) from *deploy cadence* (per milestone).
 
 ---
@@ -102,15 +110,18 @@ replays. One set of locators, one mental model.
 |---|---|---|---|
 | **Unit** (api) | per issue | `do-work-tdd` (TDD) | Pure modules — e.g. the SM-2 engine — tested in isolation |
 | **Component** (web) | per issue | `do-work-tdd` | Testing Library; built directly, not TDD |
-| **E2E** (browser) | per milestone | CI, headless | The **milestone gate**; deterministic, no AI |
+| **E2E** (browser) | per milestone | locally + CI, headless | The **milestone gate**; runs against a prod-shaped local build (`just preview`); deterministic, no AI |
 
 **Authoring vs. running** (principle 2):
 - *Authoring time:* the agent drives a real browser through the milestone's use cases via the
-  **Playwright MCP** (accessibility-tree based — cheap, fast, no vision model). It uses the
+  **Playwright MCP** (accessibility-tree based — cheap, fast, no vision model), against the
+  **prod-shaped local build** (`just preview` — one origin, like production). It uses the
   `--caps=testing` tools (e.g. `browser_generate_locator`) to crystallise what it verified into
   `e2e/*.spec.ts`.
-- *Run time:* CI runs `playwright test` headless — deterministic, parallel, **no model, no token
-  cost**. These specs are the merge gate.
+- *Run time:* CI replays `playwright test` headless against the same prod-shaped local build —
+  deterministic, parallel, **no model, no token cost**, **no deployed environment required**.
+  These specs are the merge gate; they run *before* the feature→`main` PR (§4). A separate
+  one-spec **post-deploy smoke** runs against the live production URL after the deploy.
 
 Conventions that keep this stable:
 - Add **`data-testid`** to interactive components (Playwright's default `testIdAttribute`) so
@@ -134,7 +145,9 @@ before the first `to-prd` run depends on them:
 - [ ] **Project-specific versions of the four skills** in `.claude/skills/` — including defining
       the `bun run test:api` / `test:api:int` scripts `do-work-tdd` expects.
 - [ ] **Playwright + Playwright MCP** installed and wired; `data-testid` convention adopted.
-- [ ] **Render preview environments** + CI that runs `playwright test` against them.
+- [ ] **Render production service** (deploys from `main`) + CI that runs `playwright test`
+      against a prod-shaped local build (`just preview`) — **no preview env**, see
+      [ADR-0002](./adr/0002-e2e-gates-locally-no-preview-env.md). Plus a post-deploy smoke.
 - [ ] **`CONTEXT.md` + `docs/adr/`** introduced to *complement* (not rewrite) `STORIES.md` /
       `ARCHITECTURE.md` — a domain glossary and decision log, not a re-statement of the architecture.
 - [ ] **Auth test seam** chosen (captured `storageState` vs. test-only session-seeding endpoint).
