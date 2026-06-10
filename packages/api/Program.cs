@@ -31,6 +31,7 @@ app.MapGet("/health", () => new { status = "healthy", version });
 app.MapGet("/api/auth/me", () => Results.Unauthorized());
 
 app.MapFallback("/api/{**path}", () => Results.NotFound());
+app.MapFallback("/openapi/{**path}", () => Results.NotFound());
 app.MapFallbackToFile("index.html");
 
 app.Run();
