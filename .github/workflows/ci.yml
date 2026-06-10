@@ -2,8 +2,10 @@
 #
 # Scope is deliberately the *per-PR* gate — quality checks, a production web
 # build, and the unit/component/integration suites. E2E is NOT here: per
-# WORKFLOW.md §4/§5 Playwright runs per-milestone against a deployed Render
-# preview (E2E_BASE_URL), not on every PR.
+# WORKFLOW.md §4/§5 (and ADR-0002) Playwright is a *per-milestone* gate that
+# runs locally + in CI, headless against the prod-shaped build (`just preview`)
+# — no deployed environment, no Render preview. It gates the milestone→main PR,
+# not every PR.
 #
 # The `-m:1` flag and the SourceLink toggle in Directory.Build.props are
 # local-sandbox-only workarounds (see justfile `restore`); GitHub runners have
