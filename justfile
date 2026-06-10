@@ -27,6 +27,11 @@ dev-web:
 dev-api:
     dotnet run --project packages/api
 
+# Build the SPA and serve it from a single .NET process on :5204 (prod-shaped, no proxy).
+preview:
+    just build
+    ASPNETCORE_ENVIRONMENT=Production dotnet run --project packages/api --no-launch-profile --urls http://localhost:5204
+
 # --- Build -----------------------------------------------------------------
 
 # Build the web bundle and copy it into the API's wwwroot for single-origin serving.
