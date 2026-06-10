@@ -35,6 +35,24 @@ not use it here. The full suite incl. Playwright is the milestone-boundary `do-c
 
 ## Workflow
 
+### 0. Set up the feature branch
+
+Create the feature branch from the **remote milestone tip**, not from local main. Local
+main and local milestone branches are typically stale (SSH fetch fails in the sandbox), so
+use the remote-tracking ref directly:
+
+```bash
+git worktree add $TMPDIR/feat-issue-N remotes/origin/milestone/<milestone-name>
+```
+
+Work from that worktree (or update the local branch ref via `git update-ref` after
+cherry-picking). Do **not** branch from local main — the PR will have noisy conflicts
+caused by a stale merge-base.
+
+**Sandbox note:** `git checkout -b ... remotes/origin/milestone/...` fails in the main
+worktree because `.claude/skills/` is write-protected and the remote milestone adds files
+there. The `$TMPDIR/` worktree path is writable, so use `git worktree add` instead.
+
 ### 1. Understand the task
 
 If an issue file was passed as an argument, read it first — it is the source of truth for scope, acceptance criteria, and any references. Otherwise, abort the skill and ask the user to provide an issue file.

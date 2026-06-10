@@ -36,4 +36,17 @@ public class OpenApiEndpointShould : IClassFixture<WebApplicationFactory<Program
         // Assert
         Assert.Equal(HttpStatusCode.NotFound, response.StatusCode);
     }
+
+    [Fact]
+    public async Task GetUi_InProduction_Returns404()
+    {
+        // Arrange
+        var client = _factory.WithWebHostBuilder(b => b.UseEnvironment("Production")).CreateClient();
+
+        // Act
+        var response = await client.GetAsync("/openapi");
+
+        // Assert
+        Assert.Equal(HttpStatusCode.NotFound, response.StatusCode);
+    }
 }
