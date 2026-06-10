@@ -29,6 +29,7 @@ e2e/.auth/
 # .NET / C#
 bin/
 obj/
+wwwroot/
 .vs/
 *.user
 *.suo
