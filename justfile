@@ -29,9 +29,11 @@ dev-api:
 
 # --- Build -----------------------------------------------------------------
 
-# Build the web bundle.
+# Build the web bundle and copy it into the API's wwwroot for single-origin serving.
 build:
     bun run --filter web build
+    rm -rf packages/api/wwwroot
+    cp -r packages/web/dist packages/api/wwwroot
 
 # Restore the .NET solution.
 #

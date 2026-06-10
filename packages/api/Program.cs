@@ -12,6 +12,7 @@ var app = builder.Build();
 
 app.UseExceptionHandler();
 app.UseStatusCodePages();
+app.UseStaticFiles();
 
 if (app.Environment.IsDevelopment())
 {
@@ -24,12 +25,13 @@ if (app.Environment.IsDevelopment())
 
 var version = Assembly.GetExecutingAssembly().GetName().Version?.ToString();
 
-app.MapGet("/", () => new { name = "Nebula Cards API", version });
-
 app.MapGet("/health", () => new { status = "healthy", version });
 
 // 401 until Microsoft OAuth (ARCHITECTURE §6.2) is wired.
 app.MapGet("/api/auth/me", () => Results.Unauthorized());
+
+app.MapFallback("/api/{**path}", () => Results.NotFound());
+app.MapFallbackToFile("index.html");
 
 app.Run();
 
