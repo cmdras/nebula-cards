@@ -23,6 +23,9 @@ app.MapGet("/", () => new
     version = Assembly.GetExecutingAssembly().GetName().Version?.ToString(),
 });
 
+// Lightweight liveness probe for uptime monitoring.
+app.MapGet("/ping", () => new { status = "ok" });
+
 // 401 until Microsoft OAuth (ARCHITECTURE §6.2) is wired.
 app.MapGet("/api/auth/me", () => Results.Unauthorized());
 
